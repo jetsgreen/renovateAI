@@ -1,0 +1,5 @@
+{
+  "name": "RenovateAI",
+  "description": "A minimalistic AI remodeling application powered by Gemini and Firebase.",
+  "requestFramePermissions": []
+}
