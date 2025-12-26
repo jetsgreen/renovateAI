@@ -62,21 +62,16 @@ export const generateRemodel = async (
     // 4. Call Gemini
     const response = await ai.models.generateContent({
       model: model,
-      contents: {
+      contents: [{
         parts: imageParts
-      },
-      config: {
-        imageConfig: {
-          aspectRatio: aspectRatio as any
-        }
-      }
+      }],
     });
 
     // 5. Extract Image
     // The response candidates content parts will contain the generated image
-    if (response.candidates && response.candidates.length > 0 && response.candidates[0].content.parts) {
+    if (response.candidates && response.candidates.length > 0 && response.candidates[0].content && response.candidates[0].content.parts) {
         for (const part of response.candidates[0].content.parts) {
-            if (part.inlineData) {
+            if ('inlineData' in part && part.inlineData) {
                 return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
             }
         }
